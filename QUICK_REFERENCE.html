@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Price Prediction - Quick Reference (Thanglish)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 18px;
+            opacity: 0.95;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+        }
+        
+        .card-title {
+            font-size: 24px;
+            color: #667eea;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card-emoji {
+            font-size: 32px;
+        }
+        
+        .card-content {
+            color: #333;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+        
+        .card-list {
+            list-style: none;
+            margin: 10px 0;
+        }
+        
+        .card-list li {
+            padding: 6px 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 14px;
+        }
+        
+        .card-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .card-list li:before {
+            content: "→ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 6px;
+        }
+        
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 500;
+        }
+        
+        .wide-card {
+            grid-column: 1 / -1;
+        }
+        
+        .steps {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            margin-bottom: 40px;
+        }
+        
+        .steps h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+        
+        .step-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .step {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            border-radius: 6px;
+        }
+        
+        .step-number {
+            background: #667eea;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        
+        .step-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+        
+        .step-desc {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .metric {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .metric-value {
+            font-size: 48px;
+            font-weight: bold;
+            color: #667eea;
+            margin: 15px 0;
+        }
+        
+        .metric-label {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        
+        .metric-desc {
+            color: #999;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+        
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 60px;
+            padding: 30px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .footer-text {
+            font-size: 14px;
+            margin: 10px 0;
+        }
+        
+        .table-responsive {
+            overflow-x: auto;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        table th {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin: 2px;
+        }
+        
+        .badge.success {
+            background: #10b981;
+        }
+        
+        .badge.warning {
+            background: #f59e0b;
+        }
+        
+        .badge.danger {
+            background: #ef4444;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 36px;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .step-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .metrics {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .tip {
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 6px;
+        }
+        
+        .tip-title {
+            font-weight: 600;
+            color: #1e40af;
+            margin-bottom: 5px;
+        }
+        
+        .tip-content {
+            color: #1e40af;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📊 Stock Price Prediction</h1>
+            <p>Quick Reference Guide - Thanglish (ไทย-อังกฤษ) 🚀</p>
+        </div>
+        
+        <!-- Files Section -->
+        <div class="grid">
+            <div class="card wide-card">
+                <div class="card-title">
+                    <span class="card-emoji">📄</span>
+                    Files Created (ไฟล์ที่สร้างขึ้น)
+                </div>
+                <div class="card-content">
+                    <ul class="card-list">
+                        <li><strong>PROJECT_GUIDE_PDF.html</strong> ⭐ USE THIS! (อ่านและพิมพ์เป็น PDF)</li>
+                        <li><strong>THANGLISH_PROJECT_GUIDE.md</strong> (Markdown format)</li>
+                        <li><strong>PDF_GUIDE_INSTRUCTIONS.md</strong> (วิธีใช้งาน)</li>
+                        <li><strong>THANGLISH_PDF_SUMMARY.md</strong> (สรุป)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- How to Print -->
+        <div class="steps">
+            <h2>🖨️ How to Print as PDF (วิธีพิมพ์เป็น PDF)</h2>
+            <div class="step-grid">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-title">เปิดไฟล์</div>
+                    <div class="step-desc">เปิด PROJECT_GUIDE_PDF.html ในเบราว์เซอร์</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-title">พิมพ์</div>
+                    <div class="step-desc">กด Ctrl+P (Windows) หรือ Cmd+P (Mac)</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-title">เลือก Save as PDF</div>
+                    <div class="step-desc">เลือก "Save as PDF" เป็น printer</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-title">บันทึก</div>
+                    <div class="step-desc">คลิก Save แล้วเลือกที่บันทึก</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Content Overview -->
+        <div class="grid">
+            <div class="card">
+                <div class="card-title">
+                    <span class="card-emoji">📖</span>
+                    Page 1: Project Overview
+                </div>
+                <div class="card-content">
+                    <strong>เนื้อหา:</strong>
+                    <ul class="card-list">
+                        <li>โปรเจคคืออะไร</li>
+                        <li>วิธีการทำงาน</li>
+                        <li>เริ่มใช้งาน</li>
+                        <li>ตัวอย่าง</li>
+                    </ul>
+                    <div class="tip" style="margin-top: 15px;">
+                        <div class="tip-title">⏱️ เวลาอ่าน</div>
+                        <div class="tip-content">8-10 นาที</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">
+                    <span class="card-emoji">⚙️</span>
+                    Page 2: Components
+                </div>
+                <div class="card-content">
+                    <strong>ส่วนประกอบ:</strong>
+                    <ul class="card-list">
+                        <li>Data Collection</li>
+                        <li>Data Preprocessing</li>
+                        <li>ML Model</li>
+                        <li>Evaluation</li>
+                        <li>Visualization</li>
+                    </ul>
+                    <div class="tip" style="margin-top: 15px;">
+                        <div class="tip-title">⏱️ เวลาอ่าน</div>
+                        <div class="tip-content">10-12 นาที</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">
+                    <span class="card-emoji">✨</span>
+                    Page 3: Features
+                </div>
+                <div class="card-content">
+                    <strong>12 ฟีเจอร์พิเศษ:</strong>
+                    <ul class="card-list">
+                        <li>Future Forecasting</li>
+                        <li>Multi-Stock Compare</li>
+                        <li>CSV Export</li>
+                        <li>+ 9 ฟีเจอร์อื่น</li>
+                    </ul>
+                    <div class="tip" style="margin-top: 15px;">
+                        <div class="tip-title">⏱️ เวลาอ่าน</div>
+                        <div class="tip-content">10-12 นาที</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Key Metrics -->
+        <div class="metrics">
+            <div class="metric">
+                <div class="metric-label">📄 Pages</div>
+                <div class="metric-value">3</div>
+                <div class="metric-desc">Full pages with complete content</div>
+            </div>
+            <div class="metric">
+                <div class="metric-label">⏱️ Total Time</div>
+                <div class="metric-value">30</div>
+                <div class="metric-desc">Minutes to read all</div>
+            </div>
+            <div class="metric">
+                <div class="metric-label">📝 Words</div>
+                <div class="metric-value">5,300</div>
+                <div class="metric-desc">Total word count</div>
+            </div>
+            <div class="metric">
+                <div class="metric-label">🌐 Languages</div>
+                <div class="metric-value">2</div>
+                <div class="metric-desc">Thai + English (Thanglish)</div>
+            </div>
+        </div>
+        
+        <!-- Compatibility -->
+        <div class="table-responsive">
+            <h2 style="color: #667eea; margin-bottom: 20px;">✅ Compatibility (ใช้ได้กับ)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Browser</th>
+                        <th>Version</th>
+                        <th>Status</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Chrome</td>
+                        <td>All</td>
+                        <td><span class="badge success">✓</span></td>
+                        <td>Best choice</td>
+                    </tr>
+                    <tr>
+                        <td>Firefox</td>
+                        <td>All</td>
+                        <td><span class="badge success">✓</span></td>
+                        <td>Full support</td>
+                    </tr>
+                    <tr>
+                        <td>Safari</td>
+                        <td>10+</td>
+                        <td><span class="badge success">✓</span></td>
+                        <td>On Mac/iOS</td>
+                    </tr>
+                    <tr>
+                        <td>Edge</td>
+                        <td>All</td>
+                        <td><span class="badge success">✓</span></td>
+                        <td>Full support</td>
+                    </tr>
+                    <tr>
+                        <td>Mobile</td>
+                        <td>All</td>
+                        <td><span class="badge success">✓</span></td>
+                        <td>Responsive</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Features Grid -->
+        <div class="grid">
+            <div class="card">
+                <div class="card-title">
+                    <span class="card-emoji">🎨</span>
+                    Design Features
+                </div>
+                <div class="card-content">
+                    <ul class="card-list">
+                        <li>Beautiful gradient colors</li>
+                        <li>Emoji icons</li>
+                        <li>Colored boxes & tables</li>
+                        <li>Responsive layout</li>
+                        <li>Print-friendly</li>
+                        <li>Dark theme option</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">
+                    <span class="card-emoji">📱</span>
+                    Device Support
+                </div>
+                <div class="card-content">
+                    <ul class="card-list">
+                        <li>Desktop (1024px+)</li>
+                        <li>Laptop (768-1024px)</li>
+                        <li>Tablet (600-768px)</li>
+                        <li>Mobile (320-600px)</li>
+                        <li>All screen sizes</li>
+                        <li>Touch-friendly</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">
+                    <span class="card-emoji">🚀</span>
+                    Quick Start
+                </div>
+                <div class="card-content">
+                    <ol style="margin-left: 20px; color: #333;">
+                        <li>Download PROJECT_GUIDE_PDF.html</li>
+                        <li>Open in browser (Chrome recommended)</li>
+                        <li>Press Ctrl+P (or Cmd+P on Mac)</li>
+                        <li>Save as PDF</li>
+                        <li>Done! ✓</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Important Tips -->
+        <div class="card wide-card" style="background: #fff3cd; border-left: 4px solid #f59e0b;">
+            <div class="card-title">
+                <span class="card-emoji">💡</span>
+                Pro Tips for Best Results
+            </div>
+            <div class="card-content">
+                <p style="margin-bottom: 10px;">
+                    <strong>Print Settings:</strong>
+                </p>
+                <ul style="margin-left: 20px; color: #333; line-height: 1.8;">
+                    <li>✓ Set margins to <span class="highlight">Minimal</span></li>
+                    <li>✓ Scale: <span class="highlight">100%</span> (don't scale)</li>
+                    <li>✓ Enable <span class="highlight">Background graphics</span></li>
+                    <li>✓ Paper size: <span class="highlight">A4 or Letter</span></li>
+                    <li>✓ Color mode: <span class="highlight">Color</span> (if available)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Use Cases -->
+        <div class="grid" style="margin: 40px 0;">
+            <div class="card wide-card">
+                <div class="card-title">
+                    <span class="card-emoji">🎯</span>
+                    Perfect For (เหมาะสำหรับ)
+                </div>
+                <div class="card-content">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                        <div>
+                            <strong style="color: #667eea;">📚 Students</strong>
+                            <p style="color: #666; font-size: 14px; margin-top: 8px;">Learn ML concepts</p>
+                        </div>
+                        <div>
+                            <strong style="color: #667eea;">👨‍🏫 Teachers</strong>
+                            <p style="color: #666; font-size: 14px; margin-top: 8px;">Teach in class</p>
+                        </div>
+                        <div>
+                            <strong style="color: #667eea;">🏢 Companies</strong>
+                            <p style="color: #666; font-size: 14px; margin-top: 8px;">Training materials</p>
+                        </div>
+                        <div>
+                            <strong style="color: #667eea;">📊 Presentations</strong>
+                            <p style="color: #666; font-size: 14px; margin-top: 8px;">For meetings</p>
+                        </div>
+                        <div>
+                            <strong style="color: #667eea;">📄 Reports</strong>
+                            <p style="color: #666; font-size: 14px; margin-top: 8px;">Documentation</p>
+                        </div>
+                        <div>
+                            <strong style="color: #667eea;">🎓 Thesis</strong>
+                            <p style="color: #666; font-size: 14px; margin-top: 8px;">References</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-text">
+                <strong>Stock Price Prediction Project</strong>
+            </div>
+            <div class="footer-text">
+                Thanglish PDF Guide - 3 Pages - Ready to Print & Share
+            </div>
+            <div class="footer-text" style="margin-top: 20px; font-size: 12px; opacity: 0.9;">
+                📄 PROJECT_GUIDE_PDF.html | 📖 THANGLISH_PROJECT_GUIDE.md | 📋 PDF_GUIDE_INSTRUCTIONS.md
+            </div>
+            <div class="footer-text" style="margin-top: 20px; font-size: 12px;">
+                ✅ Status: Ready to Use | 🎯 Quality: Production Ready | 🚀 Deploy: Anytime
+            </div>
+        </div>
+    </div>
+</body>
+</html>

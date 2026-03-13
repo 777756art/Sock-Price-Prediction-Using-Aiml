@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Price Prediction Project - Thanglish Guide (3 Pages)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+        
+        .page {
+            background: white;
+            padding: 60px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            min-height: 1100px;
+            border: 1px solid #ddd;
+        }
+        
+        .page h1 {
+            color: #1e40af;
+            font-size: 32px;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #3b82f6;
+            padding-bottom: 10px;
+        }
+        
+        .page h2 {
+            color: #3b82f6;
+            font-size: 24px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-left: 4px solid #3b82f6;
+            padding-left: 15px;
+        }
+        
+        .page h3 {
+            color: #1e40af;
+            font-size: 18px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .section {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f9fafb;
+            border-left: 4px solid #8b5cf6;
+            border-radius: 4px;
+        }
+        
+        .code-block {
+            background: #1f2937;
+            color: #e5e7eb;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        
+        .highlight {
+            background: #fef3c7;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 500;
+        }
+        
+        .feature-list {
+            list-style: none;
+            margin: 15px 0;
+        }
+        
+        .feature-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-list li:before {
+            content: "✓ ";
+            color: #10b981;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: white;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .table th {
+            background: #3b82f6;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .table td {
+            padding: 12px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .table tr:hover {
+            background: #f0f9ff;
+        }
+        
+        .emoji {
+            font-size: 20px;
+            margin-right: 8px;
+        }
+        
+        .page-number {
+            text-align: center;
+            margin-top: 40px;
+            color: #9ca3af;
+            font-size: 12px;
+            border-top: 1px solid #e5e7eb;
+            padding-top: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .subtitle {
+            color: #6b7280;
+            font-size: 14px;
+            font-style: italic;
+        }
+        
+        .step {
+            margin: 15px 0;
+            padding: 12px;
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            border-radius: 4px;
+        }
+        
+        .warning {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        
+        .success {
+            background: #d1fae5;
+            border-left: 4px solid #10b981;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        
+        .box {
+            border: 2px solid #3b82f6;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+            background: #f0f9ff;
+        }
+        
+        .two-column {
+            display: flex;
+            gap: 20px;
+            margin: 15px 0;
+        }
+        
+        .two-column > div {
+            flex: 1;
+        }
+        
+        @media print {
+            body {
+                padding: 0;
+                background: white;
+            }
+            .page {
+                page-break-after: always;
+                box-shadow: none;
+                margin-bottom: 0;
+                padding: 40px;
+            }
+            .container {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- PAGE 1 -->
+        <div class="page">
+            <div class="header">
+                <h1>📊 Stock Price Prediction Project</h1>
+                <p class="subtitle">Thanglish Guide - ไกด์การใช้โปรเจคทั้ง 3 หน้า</p>
+            </div>
+            
+            <h2><span class="emoji">❓</span>PROJECT OVERVIEW - โปรเจคนี้ทำอะไร</h2>
+            
+            <p>Stock Price Prediction Project นี้เป็น <span class="highlight">เว็บแอปพลิเคชัน</span> ที่ช่วยให้คุณสามารถ:</p>
+            
+            <ul class="feature-list">
+                <li>ทำนายราคาหุ้นในอนาคต (Future prices)</li>
+                <li>ดูข้อมูลหุ้นย้อนหลัง 5 ปี (Historical data)</li>
+                <li>เปรียบเทียบหุ้นหลายตัว (Multi-stock comparison)</li>
+                <li>วิเคราะห์ผลการทำนาย (Prediction analysis)</li>
+            </ul>
+            
+            <h2><span class="emoji">⚙️</span>วิธีการทำงาน - How It Works</h2>
+            
+            <h3>1. ดึงข้อมูลหุ้น (Data Collection)</h3>
+            <div class="code-block">คุณพิมพ์ "AAPL" 
+  → แอปตรวจสอบ Yahoo Finance 
+  → ได้ข้อมูลราคาหุ้น 5 ปี
+
+ข้อมูลที่ได้: 
+วันที่, Open, High, Low, Close, Volume</div>
+            
+            <h3>2. ทำความสะอาดข้อมูล (Data Preprocessing)</h3>
+            <div class="box">
+                <strong>ข้อมูลดิบ</strong>
+                <div style="text-align: center; margin: 10px 0;">↓</div>
+                ✓ ตรวจสอบค่าหายไป (Missing values)<br>
+                ✓ ปรับปรุงวันที่ให้เป็นรูปแบบเดียว<br>
+                ✓ ปรับขนาดตัวเลข (Normalize) ให้อยู่ในช่วง 0-1<br>
+                <div style="text-align: center; margin: 10px 0;">↓</div>
+                <strong>ข้อมูลสะอาด ✓</strong>
+            </div>
+            
+            <h3>3. แบ่งข้อมูล (Data Split)</h3>
+            <div class="code-block">ข้อมูลทั้งหมด 1,250 วัน
+  ↓
+80% = 1,000 วัน → Train (สอนโมเดล)
+20% = 250 วัน → Test (ทดสอบโมเดล)</div>
+            
+            <h3>4. เทรนโมเดล (Train Model)</h3>
+            <div class="success">
+                <strong>Linear Regression Model</strong> จะเรียนรู้:<br>
+                "ถ้าราคาเมื่อวานมี X → ราคาวันนี้จะมี Y"<br><br>
+                <strong>สูตร:</strong> Price = (Slope × Days) + Intercept
+            </div>
+            
+            <h2><span class="emoji">🚀</span>เริ่มใช้งาน - Getting Started</h2>
+            
+            <div class="step">
+                <strong>ขั้นที่ 1:</strong> เข้าเว็บไซต์<br>
+                https://019c17f4-a239-78c1-a722-a33e1b66b919.arena.site/
+            </div>
+            
+            <div class="step">
+                <strong>ขั้นที่ 2:</strong> หน้าจอแรกจะเห็น:<br>
+                ☐ ช่องใส่ชื่อหุ้น (Stock Symbol)<br>
+                ☐ ปุ่ม Predict (คลิกเพื่อทำนาย)<br>
+                ☐ Advanced Options (ตัวเลือกเพิ่มเติม)
+            </div>
+            
+            <div class="step">
+                <strong>ขั้นที่ 3:</strong> พิมพ์ชื่อหุ้น เช่น:<br>
+                • "AAPL" (Apple)<br>
+                • "GOOGL" (Google)<br>
+                • "MSFT" (Microsoft)<br>
+                • "AMZN" (Amazon)
+            </div>
+            
+            <div class="step">
+                <strong>ขั้นที่ 4:</strong> คลิก "Predict" → รอสักครู่ → ดูผลลัพธ์
+            </div>
+            
+            <h3>ตัวอย่างการใช้งาน - Example</h3>
+            <div class="code-block">INPUT: AAPL (หุ้น Apple)
+  ↓
+PROCESSING: ดึงข้อมูล 5 ปี → ประมวลผล → เทรนโมเดล
+  ↓
+OUTPUT: 
+  MAE: 2.45 (ผิดพลาดเฉลี่ย $2.45)
+  RMSE: 3.12 (Root Mean Squared Error)
+  R² Score: 0.92 (โมเดลถูกต้อง 92%)
+  + กราฟแสดงราคาจริง vs ราคาทำนาย</div>
+            
+            <div class="page-number">PAGE 1 / 3</div>
+        </div>
+        
+        <!-- PAGE 2 -->
+        <div class="page">
+            <div class="header">
+                <h1>📊 Stock Price Prediction Project</h1>
+                <p class="subtitle">ส่วนประกอบหลักของโปรเจค (PAGE 2)</p>
+            </div>
+            
+            <h2><span class="emoji">🔧</span>MAIN COMPONENTS - ส่วนประกอบสำคัญ</h2>
+            
+            <h3><span class="emoji">1️⃣</span> Data Collection Module (ส่วนดึงข้อมูล)</h3>
+            <div class="box">
+                <strong>ทำงานอย่างไร:</strong><br>
+                ✓ ต่อเชื่อมกับ Yahoo Finance API<br>
+                ✓ ขอข้อมูลราคาหุ้น 5 ปีย้อนหลัง<br>
+                ✓ ได้ข้อมูล: Date, Open, High, Low, Close, Volume<br>
+                ✓ ถ้า API ขัดข้อง → ใช้ข้อมูลสมมติแทน (Fallback)
+            </div>
+            
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>วันที่</th>
+                        <th>Open</th>
+                        <th>High</th>
+                        <th>Low</th>
+                        <th>Close</th>
+                        <th>Volume</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2024-01-01</td>
+                        <td>150.5</td>
+                        <td>151.8</td>
+                        <td>149.2</td>
+                        <td>150.8</td>
+                        <td>50M</td>
+                    </tr>
+                    <tr>
+                        <td>2024-01-02</td>
+                        <td>150.8</td>
+                        <td>152.1</td>
+                        <td>150.1</td>
+                        <td>151.5</td>
+                        <td>52M</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3><span class="emoji">2️⃣</span> Data Preprocessing (ทำความสะอาดข้อมูล)</h3>
+            
+            <div class="box">
+                <strong>ขั้นตอน A: ตรวจหาค่าหายไป (Missing Values)</strong><br>
+                ถ้าบางวันไม่มีข้อมูล → ใช้ข้อมูลวันก่อนหน้า (Forward Fill)
+            </div>
+            
+            <div class="box">
+                <strong>ขั้นตอน B: ปรับปรุงรูปแบบวันที่</strong><br>
+                "2024-01-01" → Date Object ที่ JavaScript เข้าใจได้
+            </div>
+            
+            <div class="box">
+                <strong>ขั้นตอน C: Normalize ตัวเลข</strong><br>
+                ราคา: 100-200 → ปรับเป็น 0-1 ช่วง<br>
+                ทำให้โมเดล ML เรียนรู้ได้ดีขึ้น<br>
+                <strong>สูตร:</strong> (ค่า - ค่าต่ำสุด) / (ค่าสูงสุด - ค่าต่ำสุด)
+            </div>
+            
+            <div class="box">
+                <strong>ขั้นตอน D: สร้าง Features</strong><br>
+                ใช้ราคา Close ย้อนหลัง เป็น input<br>
+                ราคาวันถัดไป เป็น target output<br>
+                <strong>เช่น:</strong> X = [150, 151, 152] → Y = 153
+            </div>
+            
+            <h3><span class="emoji">3️⃣</span> Machine Learning Model (โมเดล)</h3>
+            
+            <div class="success">
+                <strong>Linear Regression - สมการเส้นตรง</strong><br><br>
+                <strong>สูตร:</strong> y = mx + b<br>
+                • y = ราคาหุ้นทำนาย<br>
+                • m = Slope (ความชัน)<br>
+                • x = Days (จำนวนวันที่ผ่านไป)<br>
+                • b = Intercept (ค่าตัดแกน)
+            </div>
+            
+            <div class="code-block">วิธีหา m และ b:
+1. คำนวณค่าเฉลี่ย (mean) ของ x และ y
+2. หา Covariance (ความสัมพันธ์)
+3. หา Variance (ความกระจายตัว)
+4. m = Covariance / Variance
+5. b = mean_y - (m × mean_x)
+
+ผลลัพธ์:
+Price = 0.5 × Days + 150
+(ราคาเพิ่มขึ้น $0.50 ต่อวัน + ราคาเริ่มต้น $150)</div>
+            
+            <h3><span class="emoji">4️⃣</span> Model Evaluation (ประเมินผล)</h3>
+            
+            <div class="box">
+                <strong>📊 MAE (Mean Absolute Error)</strong><br>
+                • คำนวณ: เฉลี่ยความต่างระหว่างราคาจริง vs ทำนาย<br>
+                • สูตร: MAE = Σ|actual - predicted| / n<br>
+                • ตัวอย่าง: MAE = 2.45 → เฉลี่ยพลาด $2.45
+            </div>
+            
+            <div class="box">
+                <strong>📊 RMSE (Root Mean Squared Error)</strong><br>
+                • คล้าย MAE แต่ให้น้ำหนักมากขึ้นกับข้อผิดพลาดใหญ่<br>
+                • สูตร: RMSE = √(Σ(actual - predicted)² / n)<br>
+                • ตัวอย่าง: RMSE = 3.12
+            </div>
+            
+            <div class="box">
+                <strong>📊 R² Score (Coefficient of Determination)</strong><br>
+                • บอกว่า "โมเดลอธิบายข้อมูลได้กี่เปอร์เซนต์"<br>
+                • ช่วง: 0.0 - 1.0 (หรือ 0-100%)<br>
+                • ตัวอย่าง: R² = 0.92 = 92% ✓
+            </div>
+            
+            <div class="box">
+                <strong>📊 Training Accuracy</strong><br>
+                • ความถูกต้องบนข้อมูล Training<br>
+                • ตัวอย่าง: 94% → โมเดลจำข้อมูล Training ได้ 94%
+            </div>
+            
+            <h3><span class="emoji">5️⃣</span> Visualization (แสดงผลกราฟ)</h3>
+            
+            <div class="box">
+                <strong>กราฟที่ 1: Actual vs Predicted Prices</strong><br>
+                • เส้นสีน้ำเงิน = ราคาจริง (Actual)<br>
+                • เส้นสีส้ม = ราคาทำนาย (Predicted)<br>
+                • เห็นได้ว่าโมเดลทำนายเบี่ยงเบนมากน้อยแค่ไหน<br>
+                • ขยายได้ (Interactive)
+            </div>
+            
+            <div class="box">
+                <strong>กราฟที่ 2: Prediction Errors</strong><br>
+                • แท่งสีแดง = ข้อผิดพลาด<br>
+                • สูงขึ้น = ข้อผิดพลาดมากขึ้น<br>
+                • ช่วยเห็นจุดที่โมเดลประมาณไม่ดี
+            </div>
+            
+            <div class="page-number">PAGE 2 / 3</div>
+        </div>
+        
+        <!-- PAGE 3 -->
+        <div class="page">
+            <div class="header">
+                <h1>📊 Stock Price Prediction Project</h1>
+                <p class="subtitle">ฟีเจอร์พิเศษ และวิธีใช้งาน (PAGE 3)</p>
+            </div>
+            
+            <h2><span class="emoji">✨</span>12 EXTRA FEATURES - ฟีเจอร์พิเศษ 12 อย่าง</h2>
+            
+            <h3>1️⃣ Future Price Forecasting (ทำนายราคาในอนาคต)</h3>
+            <div class="step">
+                Advanced Options → Forecast Horizon (1-365 days)<br>
+                • เลือกจำนวนวันที่ต้องการ (เช่น 30 วัน)<br>
+                • โมเดลใช้สูตรที่เรียนรู้ได้<br>
+                • คำนวณราคา 30 วันข้างหน้า
+            </div>
+            
+            <h3>2️⃣ Multi-Stock Comparison (เปรียบเทียบหุ้นหลายตัว)</h3>
+            <div class="step">
+                ปุ่ม "Compare 6 Major Stocks"<br>
+                • เลือกหุ้น 6 ตัว: AAPL, GOOGL, MSFT, AMZN, TSLA, META<br>
+                • ประมวลผลทั้งหมดพร้อมกัน<br>
+                • แสดงตารางเปรียบเทียบ
+            </div>
+            
+            <h3>3️⃣ CSV Export (ส่งออกข้อมูล)</h3>
+            <div class="step">
+                ปุ่ม "Export Results"<br>
+                • สร้างไฟล์ CSV (Excel format)<br>
+                • เก็บวันที่, ราคาจริง, ราคาทำนาย<br>
+                • ดาวน์โหลดไปใช้ได้เลย
+            </div>
+            
+            <h3>4️⃣ Advanced Options (ตัวเลือกขั้นสูง)</h3>
+            <div class="step">
+                คลิก "Advanced Options" เพื่อ:<br>
+                ☐ ตั้งค่า Forecast Horizon (1-365 วัน)<br>
+                ☐ ดูสถิติรายละเอียด<br>
+                ☐ เลือกหุ้นหลายตัว<br>
+                ☐ ตั้งค่าการแสดงผล
+            </div>
+            
+            <h3>5️⃣ Interactive Metrics Dashboard (แdashboard ข้อมูล)</h3>
+            <div class="box">
+                <strong>📊 Card 1: MAE (ผิดพลาด)</strong><br>
+                ยิ่งต่ำยิ่งดี | ตัวอย่าง: 2.45 (ดี ✓)<br><br>
+                <strong>📊 Card 2: RMSE (ผิดพลาดรุนแรง)</strong><br>
+                ยิ่งต่ำยิ่งดี | ตัวอย่าง: 3.12 (ดี ✓)<br><br>
+                <strong>📊 Card 3: R² Score (ความถูกต้อง %)</strong><br>
+                ยิ่งสูงยิ่งดี (0.0-1.0) | ตัวอย่าง: 0.92 = 92% ✓<br><br>
+                <strong>📊 Card 4: Training Accuracy</strong><br>
+                ยิ่งสูงยิ่งดี | ตัวอย่าง: 94% ✓
+            </div>
+            
+            <h3>6️⃣-12️⃣ Features อื่น ๆ</h3>
+            <ul class="feature-list">
+                <li><strong>Enhanced Visualizations:</strong> กราฟสวยงาม, Gradient colors, Smooth animations</li>
+                <li><strong>Collapsible Sections:</strong> "How It Works", "Model Statistics", "Tips & Best Practices", "Model Details"</li>
+                <li><strong>Beautiful Dark UI:</strong> Gradient สีน้ำเงิน-ม่วง, ฟอนต์ cleaner, สีตัดกันดี</li>
+                <li><strong>Error Handling:</strong> จัดการข้อผิดพลาด, Clear messages</li>
+                <li><strong>Responsive Design:</strong> ใช้ได้บนมือถือ แท็บเล็ต คอมพิวเตอร์</li>
+            </ul>
+            
+            <h2><span class="emoji">📖</span>HOW TO USE - วิธีใช้งานทีละขั้น</h2>
+            
+            <div class="box">
+                <strong>ขั้นที่ 1: เข้าเว็บ</strong><br>
+                URL: https://019c17f4-a239-78c1-a722-a33e1b66b919.arena.site/
+            </div>
+            
+            <div class="box">
+                <strong>ขั้นที่ 2: เลือกหุ้น</strong><br>
+                ☐ AAPL, GOOGL, MSFT, AMZN, TSLA, META<br>
+                ☐ หรือพิมพ์ชื่อใด ๆ
+            </div>
+            
+            <div class="box">
+                <strong>ขั้นที่ 3: คลิก Predict</strong><br>
+                ⏳ รอ 2-5 วินาที
+            </div>
+            
+            <div class="box">
+                <strong>ขั้นที่ 4: ดูผล</strong><br>
+                📊 กราฟและสถิติปรากฏขึ้น
+            </div>
+            
+            <div class="box">
+                <strong>ขั้นที่ 5: สำรวจเพิ่มเติม</strong><br>
+                ☐ คลิก "Advanced Options"<br>
+                ☐ ขยาย "How It Works"<br>
+                ☐ กดปุ่ม "Compare 6 Stocks"<br>
+                ☐ คลิก "Export Results"
+            </div>
+            
+            <h2><span class="emoji">⚠️</span>IMPORTANT NOTES - จุดสำคัญที่ต้องรู้</h2>
+            
+            <div class="warning">
+                <strong>⚠️ นี่คือการเรียนรู้เท่านั้น</strong><br>
+                ไม่ใช่คำแนะนำการลงทุน
+            </div>
+            
+            <div class="warning">
+                <strong>⚠️ Linear Regression เป็นแบบจำลองง่าย ๆ</strong><br>
+                ตลาดหุ้นมีความซับซ้อนมากกว่า
+            </div>
+            
+            <div class="warning">
+                <strong>⚠️ ข้อมูลอาจล้าสมัย</strong><br>
+                ลองดาวน์โหลดข้อมูล CSV ใหม่เพื่อความแม่นยำ
+            </div>
+            
+            <div class="warning">
+                <strong>⚠️ ผลการทำนายไม่ 100%</strong><br>
+                ใช้สำหรับการเรียนรู้และวิเคราะห์เท่านั้น
+            </div>
+            
+            <div class="success">
+                <strong>✓ สนุกและเรียนรู้เรื่อง ML!</strong><br>
+                Project นี้ช่วยให้คุณเข้าใจวิธีการทำนาย Data Science และ Machine Learning
+            </div>
+            
+            <h2><span class="emoji">📌</span>สรุป Summary</h2>
+            
+            <div class="box">
+                Project นี้ช่วยให้คุณ:<br>
+                1. เข้าใจวิธีการทำนาย (Machine Learning)<br>
+                2. ดูข้อมูลหุ้นย้อนหลัง<br>
+                3. ทดลองเทรนโมเดล<br>
+                4. เปรียบเทียบหุ้นหลายตัว<br>
+                5. ส่งออกข้อมูลให้เพื่อนใช้<br><br>
+                <strong>ทั้งหมด ฟรี และใช้ได้ง่าย! 🚀</strong>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px; padding-top: 20px; border-top: 2px solid #3b82f6;">
+                <p style="color: #6b7280; font-size: 12px;">
+                    <strong>Stock Price Prediction Project</strong><br>
+                    Thanglish Guide (ไทย-อังกฤษ) | 3 Pages<br>
+                    Created for Educational Purposes ✓
+                </p>
+            </div>
+            
+            <div class="page-number">PAGE 3 / 3</div>
+        </div>
+    </div>
+</body>
+</html>
